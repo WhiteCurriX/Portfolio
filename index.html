@@ -3,720 +3,648 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Curro Romero Díaz: estudiante de DAM en Davante MEDAC Sevilla y desarrollador en MotorLube Innovation. Web, apps móviles y sistemas.">
+    <meta name="author" content="Curro Romero Díaz">
+    <meta name="theme-color" content="#121418">
+
     <!-- Open Graph para cuando compartas el enlace -->
     <meta property="og:title" content="Curro Romero Díaz | Developer Portfolio">
-    <meta property="og:description" content="Portfolio de Curro Romero Díaz — Estudiante de DAM, desarrollador web y técnico de sistemas.">
+    <meta property="og:description" content="Estudiante de DAM y desarrollador en MotorLube Innovation. Web, apps móviles y sistemas.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://whitecurrix.github.io/Portfolio/">
     <meta property="og:image" content="https://motorlubeinnovation.es/wp-content/uploads/2026/09/Gemini_Generated_Image_2ibp832ibp832ibp.jpg">
 
     <title>Curro Romero Díaz | Developer Portfolio</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
     <style>
+        /* =========================
+            TOKENS
+            Concepto: "Tech Swiss Minimal" — neutros fríos (60%),
+            superficies y texto (30%), un único acento naranja (10%).
+        ========================== */
         :root {
-            --bg: #f7f8fa;
-            --surface: #ffffff;
-            --surface-2: #f0f2f5;
-            --text: #111827;
-            --muted: #667085;
-            --border: #e5e7eb;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --accent: #7c3aed;
-            --success: #16a34a;
-            --shadow: 0 20px 50px rgba(15, 23, 42, .08);
+            /* globales */
+            --orange-500: oklch(0.68 0.19 42);
+            --orange-400: oklch(0.75 0.16 48);
+
+            /* semánticos (tema oscuro por defecto) */
+            --bg: oklch(0.16 0.012 255);
+            --surface: oklch(0.2 0.014 255);
+            --surface-2: oklch(0.24 0.016 255);
+            --text: oklch(0.95 0.005 255);
+            --muted: oklch(0.72 0.015 255);
+            --border: oklch(0.32 0.016 255);
+            --accent: var(--orange-500);
+            --accent-hover: var(--orange-400);
+            --on-accent: oklch(0.16 0.012 255);
+            --ok: oklch(0.78 0.17 150);
+            --shadow: 0 24px 60px oklch(0 0 0 / .35);
+
+            /* tipografía */
+            --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+            --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+            --text-hero: clamp(3rem, 6.5vw + 1rem, 6rem);
+            --text-h2: clamp(2rem, 3vw + 1rem, 3.2rem);
+
+            /* espaciado (múltiplos de 4px) y radios */
+            --space-1: .25rem; --space-2: .5rem; --space-3: 1rem;
+            --space-4: 1.5rem; --space-5: 2rem; --space-6: 3rem;
+            --section: clamp(4.5rem, 8vw, 7.5rem);
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px;
+
+            --focus-ring: 2px solid var(--accent);
+            --ease-out: cubic-bezier(.22, 1, .36, 1);
         }
 
-        body.dark {
-            --bg: #09090b;
-            --surface: #111113;
-            --surface-2: #18181b;
-            --text: #f4f4f5;
-            --muted: #a1a1aa;
-            --border: #27272a;
-            --primary: #60a5fa;
-            --primary-hover: #93c5fd;
-            --accent: #a78bfa;
-            --success: #4ade80;
-            --shadow: 0 20px 50px rgba(0,0,0,.35);
+        [data-theme="light"] {
+            --bg: oklch(0.98 0.004 255);
+            --surface: oklch(1 0 0);
+            --surface-2: oklch(0.955 0.006 255);
+            --text: oklch(0.2 0.015 255);
+            --muted: oklch(0.47 0.02 255);
+            --border: oklch(0.89 0.008 255);
+            --accent: oklch(0.6 0.19 40);
+            --accent-hover: oklch(0.54 0.19 38);
+            --on-accent: oklch(1 0 0);
+            --ok: oklch(0.6 0.16 150);
+            --shadow: 0 24px 60px oklch(0.3 0.03 255 / .1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
         body {
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                         Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--font-body);
             background: var(--bg);
             color: var(--text);
-            line-height: 1.6;
-            transition: background .3s ease, color .3s ease;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color .3s ease, color .3s ease;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+        /* grano sutil */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: .05;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        .container {
-            width: min(1100px, 92%);
-            margin: auto;
+        a { color: inherit; text-decoration: none; }
+        strong { color: var(--text); font-weight: 600; }
+
+        :focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+
+        .skip-link {
+            position: absolute; left: var(--space-3); top: -60px;
+            background: var(--accent); color: var(--on-accent);
+            padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+            font-weight: 600; z-index: 200;
         }
+        .skip-link:focus { top: var(--space-3); }
+
+        .container { width: min(1120px, 92%); margin-inline: auto; }
+
+        .mono { font-family: var(--font-mono); }
 
         /* =========================
             NAVBAR
         ========================== */
-
         nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(15px);
-            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            position: sticky; top: 0; z-index: 100;
+            backdrop-filter: blur(14px);
+            background: color-mix(in oklch, var(--bg) 82%, transparent);
             border-bottom: 1px solid var(--border);
         }
 
         .nav-content {
-            min-height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            min-height: 68px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: var(--space-3);
         }
 
-        .logo {
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -.5px;
-        }
+        .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; }
+        .logo span { color: var(--accent); }
 
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            list-style: none;
-        }
+        .nav-links { display: flex; align-items: center; gap: var(--space-4); list-style: none; }
 
         .nav-links a {
-            color: var(--muted);
-            font-size: .92rem;
-            transition: .2s;
+            color: var(--muted); font-size: .92rem; font-weight: 500;
+            transition: color .2s ease;
         }
+        .nav-links a:hover { color: var(--text); }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
+        .nav-actions { display: flex; gap: var(--space-2); }
 
-        .theme-btn {
-            width: 40px;
-            height: 40px;
+        .icon-btn {
+            width: 40px; height: 40px;
+            display: grid; place-items: center;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text);
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: .2s;
+            border-radius: var(--radius-sm);
+            cursor: pointer; font-size: 1rem;
+            transition: transform .2s var(--ease-out), border-color .2s ease;
+        }
+        .icon-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .icon-btn:active { transform: translateY(0) scale(.96); }
+
+        .menu-btn { display: none; }
+
+        /* =========================
+            BOTONES Y ETIQUETAS
+        ========================== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+            padding: .75rem 1.15rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600; font-size: .92rem;
+            border: 1px solid transparent;
+            transition: transform .2s var(--ease-out), background-color .2s ease, border-color .2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(0) scale(.98); }
+
+        .btn-primary { background: var(--accent); color: var(--on-accent); }
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary { border-color: var(--border); background: var(--surface); }
+        .btn-secondary:hover { border-color: var(--accent); }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: .72rem;
+            padding: .2rem .55rem;
+            border-radius: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--muted);
         }
 
-        .theme-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
+        .status {
+            display: inline-flex; align-items: center; gap: .4rem;
+            font-family: var(--font-mono); font-size: .72rem;
+            color: var(--muted);
+        }
+        .status::before {
+            content: ""; width: 7px; height: 7px; border-radius: 50%;
+            background: var(--ok);
+            box-shadow: 0 0 0 3px color-mix(in oklch, var(--ok) 20%, transparent);
+        }
+        .status.wip::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 20%, transparent);
         }
 
         /* =========================
             HERO
         ========================== */
+        .hero { padding: clamp(4rem, 9vw, 7.5rem) 0 var(--section); position: relative; }
 
-        .hero {
-            min-height: 88vh;
-            display: flex;
-            align-items: center;
-            padding: 80px 0;
+        .hero::after {
+            content: "";
+            position: absolute; inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(600px 360px at 85% 20%, color-mix(in oklch, var(--accent) 14%, transparent), transparent 70%),
+                linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 64px 64px,
+                linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 64px 64px;
+            mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
+            opacity: .55;
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.4fr .6fr;
-            gap: 70px;
+            grid-template-columns: 1.35fr .65fr;
+            gap: clamp(2rem, 6vw, 4.5rem);
             align-items: center;
         }
 
-        /* FOTO DE PERFIL GRANDE */
+        .hero-top { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); flex-wrap: wrap; }
+
         .hero-image {
-            width: 190px;
-            height: 190px;
+            width: 112px; height: 112px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid var(--border);
+            border: 3px solid var(--surface);
+            outline: 1px solid var(--border);
             box-shadow: var(--shadow);
-            margin-bottom: 30px;
-            display: block;
         }
 
         .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary);
-            background: color-mix(in srgb, var(--primary) 10%, transparent);
-            border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
-            padding: 7px 12px;
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            font-size: .82rem; font-weight: 600;
+            padding: .4rem .8rem;
             border-radius: 999px;
-            font-size: .82rem;
-            font-weight: 600;
-            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            background: var(--surface);
         }
-
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--success);
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 15%, transparent);
-        }
+        .eyebrow .status { font-family: var(--font-body); font-size: .82rem; color: var(--text); }
 
         .hero h1 {
-            font-size: clamp(3rem, 7vw, 5.7rem);
-            line-height: .98;
-            letter-spacing: -5px;
-            margin-bottom: 25px;
+            font-family: var(--font-display);
+            font-size: var(--text-hero);
+            line-height: .95;
+            letter-spacing: -.045em;
+            margin-bottom: var(--space-4);
         }
-
-        .hero h1 span {
-            color: var(--primary);
-        }
+        .hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+        .hero h1 .line > span { display: inline-block; }
+        .hero h1 .accent { color: var(--accent); }
 
         .hero-description {
-            max-width: 700px;
-            font-size: 1.15rem;
+            max-width: 640px;
+            font-size: clamp(1.05rem, .4vw + 1rem, 1.2rem);
             color: var(--muted);
-            margin-bottom: 30px;
+            margin-bottom: var(--space-5);
         }
 
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: .92rem;
-            transition: .2s;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--border);
-            background: var(--surface);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .hero-card {
+        .terminal {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
+            border-radius: var(--radius-lg);
             box-shadow: var(--shadow);
-            position: relative;
+            overflow: hidden;
+            transform: rotate(1.5deg);
         }
 
         .terminal-top {
-            display: flex;
-            gap: 7px;
-            margin-bottom: 25px;
+            display: flex; align-items: center; gap: 7px;
+            padding: .85rem 1.1rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-2);
         }
-
-        .terminal-top span {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--border);
-        }
+        .terminal-top span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+        .terminal-top em { margin-left: auto; font-style: normal; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
 
         .code {
-            font-family: "Courier New", monospace;
-            font-size: .88rem;
+            font-family: var(--font-mono);
+            font-size: .84rem;
             color: var(--muted);
             line-height: 1.9;
+            padding: 1.4rem 1.5rem 1.6rem;
+            white-space: pre;
+            overflow-x: auto;
         }
-
-        .code .keyword {
-            color: var(--accent);
-        }
-
-        .code .value {
-            color: var(--primary);
-        }
-
-        .code .comment {
-            color: var(--muted);
-        }
+        .code .k { color: var(--accent); }
+        .code .v { color: var(--text); }
 
         /* =========================
-            SECTIONS
+            SECCIONES
         ========================== */
+        section { padding: var(--section) 0; }
 
-        section {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            margin-bottom: 45px;
-        }
+        .section-header { margin-bottom: var(--space-6); max-width: 680px; }
 
         .section-label {
-            color: var(--primary);
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: .78rem; font-weight: 500;
+            letter-spacing: .08em;
             text-transform: uppercase;
-            font-size: .78rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
+            margin-bottom: var(--space-3);
         }
 
         .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-            letter-spacing: -1.5px;
-            margin-bottom: 10px;
+            font-family: var(--font-display);
+            font-size: var(--text-h2);
+            line-height: 1.05;
+            letter-spacing: -.035em;
+            margin-bottom: var(--space-3);
         }
 
-        .section-description {
-            color: var(--muted);
-            max-width: 650px;
-        }
+        .section-description { color: var(--muted); }
 
         /* =========================
-            ABOUT
+            SOBRE MÍ
         ========================== */
+        .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--space-4); }
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .info-card {
+        .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 28px;
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 3vw, 2rem);
         }
 
-        .info-card h3 {
-            margin-bottom: 12px;
-            font-size: 1.15rem;
-        }
+        .card h3 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: var(--space-3); letter-spacing: -.01em; }
+        .card p { color: var(--muted); }
+        .card p + p { margin-top: var(--space-3); }
 
-        .info-card p {
-            color: var(--muted);
-        }
-
-        .education-item {
-            border-left: 2px solid var(--primary);
-            padding-left: 18px;
-            margin-bottom: 22px;
-        }
-
-        .education-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .education-item strong {
-            display: block;
-            margin-bottom: 3px;
-        }
-
-        .education-item span {
-            color: var(--muted);
-            font-size: .9rem;
-        }
+        .education-item { border-left: 2px solid var(--accent); padding-left: 1.1rem; }
+        .education-item + .education-item { margin-top: var(--space-4); border-left-color: var(--border); }
+        .education-item strong { display: block; margin-bottom: 2px; }
+        .education-item span { color: var(--muted); font-size: .9rem; }
 
         /* =========================
             STACK
         ========================== */
+        .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
 
-        .stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
+        .stack-group h3 {
+            font-family: var(--font-mono);
+            font-size: .78rem; font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase; letter-spacing: .08em;
+            margin-bottom: var(--space-3);
         }
+
+        .stack { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
         .tech {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 11px 16px;
-            border-radius: 10px;
-            font-size: .9rem;
-            font-weight: 600;
-            transition: .2s;
-        }
-
-        .tech:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        /* =========================
-            PROJECT
-        ========================== */
-
-        .project {
-            display: grid;
-            grid-template-columns: 1.4fr .6fr;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .project-main {
-            padding: 40px;
-        }
-
-        .project-side {
-            padding: 40px;
-            background: var(--surface-2);
-            border-left: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .project h3 {
-            font-size: 2rem;
-            margin-bottom: 12px;
-        }
-
-        .project p {
-            color: var(--muted);
-            margin-bottom: 25px;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 25px;
-        }
-
-        .tag {
-            font-size: .78rem;
-            padding: 5px 9px;
-            border-radius: 6px;
             background: var(--surface-2);
             border: 1px solid var(--border);
+            padding: .45rem .8rem;
+            border-radius: var(--radius-sm);
+            font-size: .88rem; font-weight: 500;
+            transition: transform .2s var(--ease-out), border-color .2s ease;
         }
-
-        .project-side strong {
-            font-size: 2.2rem;
-            color: var(--primary);
-        }
-
-        .project-side span {
-            color: var(--muted);
-            font-size: .9rem;
-        }
+        .tech:hover { transform: translateY(-2px); border-color: var(--accent); }
 
         /* =========================
-            EXPERIENCE
+            EXPERIENCIA
         ========================== */
+        .timeline { border-left: 1px solid var(--border); margin-left: 6px; }
 
-        .timeline {
-            border-left: 1px solid var(--border);
-            margin-left: 8px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding: 0 0 40px 35px;
-        }
+        .timeline-item { position: relative; padding: 0 0 var(--space-6) var(--space-5); }
+        .timeline-item:last-child { padding-bottom: 0; }
 
         .timeline-item::before {
             content: "";
-            position: absolute;
-            left: -5px;
-            top: 6px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--primary);
+            position: absolute; left: -5px; top: 7px;
+            width: 9px; height: 9px; border-radius: 50%;
+            background: var(--border);
             box-shadow: 0 0 0 5px var(--bg);
         }
+        .timeline-item.current::before { background: var(--accent); }
 
         .timeline-date {
-            color: var(--primary);
-            font-size: .8rem;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .timeline-item h3 {
-            margin-bottom: 5px;
-        }
-
-        .timeline-item p {
+            font-family: var(--font-mono);
             color: var(--muted);
+            font-size: .76rem; letter-spacing: .04em;
+            margin-bottom: var(--space-1);
         }
+        .timeline-item.current .timeline-date { color: var(--accent); }
+
+        .timeline-item h3 { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -.01em; margin-bottom: var(--space-1); }
+        .timeline-item p { color: var(--muted); max-width: 680px; }
 
         /* =========================
-            CERTIFICATIONS
+            PROYECTOS
         ========================== */
+        .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-4); }
 
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
+        .project {
+            grid-column: span 3;
+            display: flex; flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 3vw, 2rem);
+            position: relative;
+            transition: transform .3s var(--ease-out), border-color .3s ease, box-shadow .3s ease;
         }
+        .project:hover { transform: translateY(-4px); border-color: color-mix(in oklch, var(--accent) 55%, var(--border)); box-shadow: var(--shadow); }
+
+        .project.featured { grid-column: span 6; }
+        .project.small { grid-column: span 2; }
+
+        .project-meta {
+            display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+            margin-bottom: var(--space-4);
+        }
+        .project-index { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+
+        .project h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 1.2vw + 1rem, 2rem);
+            line-height: 1.1;
+            letter-spacing: -.025em;
+            margin-bottom: var(--space-2);
+        }
+        .project.featured h3 { font-size: clamp(1.8rem, 2vw + 1rem, 2.6rem); }
+
+        .project .kicker { color: var(--accent); font-weight: 600; font-size: .9rem; margin-bottom: var(--space-3); }
+
+        .project p { color: var(--muted); margin-bottom: var(--space-4); }
+        .project.featured p { max-width: 720px; }
+
+        .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-4); }
+
+        .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+        .text-link {
+            font-weight: 600; font-size: .9rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1px;
+            transition: border-color .2s ease, color .2s ease;
+        }
+        .text-link:hover { color: var(--accent); border-color: var(--accent); }
+
+        .project-note { font-size: .85rem; color: var(--muted); font-style: italic; }
+
+        /* =========================
+            CERTIFICACIONES
+        ========================== */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3); }
 
         .cert {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
         }
-
-        .cert strong {
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        .cert span {
-            color: var(--muted);
-            font-size: .85rem;
-        }
+        .cert strong { display: block; margin-bottom: var(--space-1); font-size: .98rem; }
+        .cert span { color: var(--muted); font-size: .85rem; }
 
         /* =========================
-            CONTACT
+            CONTACTO
         ========================== */
-
         .contact-box {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 50px;
-            text-align: center;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius-lg);
+            padding: clamp(2rem, 5vw, 3.5rem);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: var(--space-5);
+            align-items: end;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-box::after {
+            content: "";
+            position: absolute; right: -120px; top: -120px;
+            width: 320px; height: 320px; border-radius: 50%;
+            background: radial-gradient(color-mix(in oklch, var(--accent) 22%, transparent), transparent 70%);
+            pointer-events: none;
         }
 
         .contact-box h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 12px;
+            font-family: var(--font-display);
+            font-size: var(--text-h2);
+            line-height: 1.05; letter-spacing: -.035em;
+            margin-bottom: var(--space-2);
         }
+        .contact-box p { color: var(--muted); max-width: 480px; }
 
-        .contact-box p {
-            color: var(--muted);
-            margin-bottom: 28px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
+        .contact-links { display: flex; flex-wrap: wrap; gap: .75rem; position: relative; z-index: 1; }
 
         /* =========================
             FOOTER
         ========================== */
+        footer { border-top: 1px solid var(--border); padding: var(--space-5) 0; color: var(--muted); font-size: .85rem; }
+        .footer-content { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
 
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 30px 0;
-            color: var(--muted);
-            font-size: .85rem;
-        }
+        /* =========================
+            ANIMACIÓN DE ENTRADA (solo transform y opacity)
+        ========================== */
+        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+        .js .reveal.in { opacity: 1; transform: none; }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+        .js .hero h1 .line > span { transform: translateY(105%); transition: transform 1s var(--ease-out); }
+        .js .hero.ready h1 .line > span { transform: none; }
+        .js .hero h1 .line:nth-child(2) > span { transition-delay: .08s; }
 
         /* =========================
             RESPONSIVE
         ========================== */
-
-        @media (max-width: 800px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 80px 0;
-            }
-
-            .hero-grid,
-            .about-grid,
-            .project {
-                grid-template-columns: 1fr;
-            }
-
-            .project-side {
-                border-left: none;
-                border-top: 1px solid var(--border);
-            }
-
-            .cert-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                letter-spacing: -3px;
-            }
-
-            section {
-                padding: 75px 0;
-            }
+        @media (max-width: 900px) {
+            .hero-grid, .about-grid { grid-template-columns: 1fr; }
+            .terminal { transform: none; max-width: 520px; }
+            .stack-grid { grid-template-columns: 1fr 1fr; }
+            .project, .project.small { grid-column: span 6; }
+            .contact-box { grid-template-columns: 1fr; align-items: start; }
         }
 
-        @media (max-width: 500px) {
-            .hero h1 {
-                font-size: 3rem;
+        @media (max-width: 800px) {
+            .menu-btn { display: grid; }
+            .nav-links {
+                display: none;
+                position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; align-items: stretch; gap: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                padding: var(--space-2) 4%;
             }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: .8rem 0; font-size: 1rem; }
+        }
 
-            .hero-buttons,
-            .contact-links {
-                flex-direction: column;
-            }
+        @media (max-width: 560px) {
+            .stack-grid { grid-template-columns: 1fr; }
+            .hero-buttons .btn, .contact-links .btn { flex: 1 1 100%; }
+            .code { font-size: .78rem; }
+        }
 
-            .btn {
-                width: 100%;
+        /* =========================
+            ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+        ========================== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
             }
-
-            .project-main,
-            .project-side,
-            .contact-box {
-                padding: 28px;
-            }
+            .js .reveal, .js .hero h1 .line > span { opacity: 1; transform: none; }
+            .terminal { transform: none; }
         }
     </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
 
     <!-- NAVBAR -->
-    <nav>
+    <nav aria-label="Principal">
         <div class="container nav-content">
-            <a href="#" class="logo">
-                Curro<span>.</span>
-            </a>
+            <a href="#" class="logo">Curro<span>.</span></a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#sobre-mi">Sobre mí</a></li>
                 <li><a href="#stack">Stack</a></li>
                 <li><a href="#experiencia">Experiencia</a></li>
                 <li><a href="#proyectos">Proyectos</a></li>
-                <li><a href="https://github.com/WhiteCurriX/Portfolio" target="_blank" rel="noopener noreferrer">Ver portfolio ↗</a></li>
                 <li><a href="#contacto">Contacto</a></li>
+                <li><a href="https://github.com/WhiteCurriX" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
             </ul>
 
-            <button class="theme-btn" id="themeToggle" aria-label="Cambiar tema">
-                ☾
-            </button>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar a tema claro">☀</button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+            </div>
         </div>
     </nav>
 
-    <main>
+    <main id="main">
         <!-- HERO -->
-        <section class="hero">
+        <section class="hero" id="hero">
             <div class="container hero-grid">
                 <div>
-                    <!-- IMAGEN DE PERFIL GRANDE -->
-                    <img src="https://motorlubeinnovation.es/wp-content/uploads/2026/09/Gemini_Generated_Image_2ibp832ibp832ibp.jpg" 
-                         alt="Foto de perfil de Curro Romero Díaz" 
-                         class="hero-image">
-
-                    <div class="eyebrow">
-                        <span class="status-dot"></span>
-                        Disponible para aprender y crear
+                    <div class="hero-top">
+                        <img src="https://motorlubeinnovation.es/wp-content/uploads/2026/09/Gemini_Generated_Image_2ibp832ibp832ibp.jpg"
+                             alt="Foto de perfil de Curro Romero Díaz"
+                             class="hero-image" width="112" height="112">
+                        <div class="eyebrow"><span class="status">Desarrollando en MotorLube · Estudiando DAM</span></div>
                     </div>
 
                     <h1>
-                        Curro<br>
-                        <span>Romero Díaz.</span>
+                        <span class="line"><span>Curro</span></span>
+                        <span class="line"><span class="accent">Romero Díaz.</span></span>
                     </h1>
 
                     <p class="hero-description">
-                        Estudiante de
-                        <strong>Desarrollo de Aplicaciones Multiplataforma (DAM)</strong>,
-                        Técnico en Sistemas Microinformáticos y Redes y desarrollador web.
-                        Interesado en desarrollo, sistemas, Linux y ciberseguridad.
+                        Estudio <strong>1º de Desarrollo de Aplicaciones Multiplataforma</strong>
+                        en Davante MEDAC Sevilla y trabajo como desarrollador en
+                        <strong>MotorLube Innovation</strong>. Hago webs, apps móviles y
+                        pequeños productos propios, con una base de sistemas, redes y Linux que traigo de SMR.
                     </p>
 
                     <div class="hero-buttons">
-                        <a href="#proyectos" class="btn btn-primary">
-                            Ver proyectos →
-                        </a>
-                        <a href="https://github.com/WhiteCurriX/Portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                            Ver portfolio ↗
-                        </a>
-                        <a href="mailto:curroromerodiaz@gmail.com" class="btn btn-secondary">
-                            Contactar
-                        </a>
-                        <a href="https://www.linkedin.com/in/curro-romero-d%C3%ADaz-548b02330?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn-secondary">
-                            LinkedIn ↗
-                        </a>
+                        <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
+                        <a href="https://github.com/WhiteCurriX" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/curro-romero-d%C3%ADaz-548b02330" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
                     </div>
                 </div>
 
                 <!-- TERMINAL -->
-                <div class="hero-card">
-                    <div class="terminal-top">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
+                <div class="terminal reveal" aria-hidden="true">
+                    <div class="terminal-top"><span></span><span></span><span></span><em>curro.ts</em></div>
+<div class="code"><span class="k">const</span> developer = {
+  name: <span class="v">"Curro Romero Díaz"</span>,
+  location: <span class="v">"Sevilla, ES"</span>,
+  studies: <span class="v">"1º DAM · MEDAC"</span>,
+  work: <span class="v">"MotorLube Innovation"</span>,
+  building: [
+    <span class="v">"MotorLube Manager"</span>,
+    <span class="v">"JANO"</span>,
+    <span class="v">"Ronin Idle Forge"</span>
+  ],
+  stack: [<span class="v">"TS"</span>, <span class="v">"Java"</span>, <span class="v">"React Native"</span>]
+};
 
-                    <div class="code" aria-hidden="true">
-                        <div><span class="keyword">const</span> developer = {</div>
-                        <div>&nbsp;&nbsp;name: <span class="value">"Curro Romero Díaz"</span>,</div>
-                        <div>&nbsp;&nbsp;location: <span class="value">"Sevilla, ES"</span>,</div>
-                        <div>&nbsp;&nbsp;studies: <span class="value">"DAM"</span>,</div>
-                        <div>&nbsp;&nbsp;focus: [</div>
-                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Web"</span>,</div>
-                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Systems"</span>,</div>
-                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Cybersecurity"</span></div>
-                        <div>&nbsp;&nbsp;]</div>
-                        <div>};</div>
-                        <br>
-                        <div class="comment">// Always learning.</div>
-                    </div>
+<span>// Always learning.</span></div>
                 </div>
             </div>
         </section>
@@ -724,39 +652,38 @@
         <!-- SOBRE MÍ -->
         <section id="sobre-mi">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <div class="section-label">01 — Sobre mí</div>
-                    <h2 class="section-title">Tecnología, sistemas y desarrollo.</h2>
+                    <h2 class="section-title">De los sistemas al desarrollo.</h2>
                     <p class="section-description">
-                        Una combinación entre desarrollo web, administración de
-                        sistemas y formación en desarrollo de aplicaciones.
+                        Empecé montando equipos, redes y servidores. Ahora estoy
+                        centrado en programar aplicaciones, sin perder esa base.
                     </p>
                 </div>
 
                 <div class="about-grid">
-                    <div class="info-card">
+                    <div class="card reveal">
                         <h3>Perfil</h3>
                         <p>
-                            Actualmente estudio
-                            <strong>DAM en Medac</strong>, formación que comencé
-                            en septiembre de 2026. Mi objetivo es seguir desarrollando
-                            mis conocimientos en programación, aplicaciones, sistemas
-                            y tecnologías web.
+                            Desde septiembre de 2026 estudio <strong>DAM en Davante MEDAC Sevilla</strong>,
+                            donde estoy aprendiendo Java, bases de datos, entornos de desarrollo y
+                            lenguajes de marcas. Al mismo tiempo trabajo en
+                            <strong>MotorLube Innovation S.L.</strong>, donde me encargo de la web
+                            y de una app móvil de gestión comercial.
                         </p>
-                        <br>
                         <p>
-                            Anteriormente completé el ciclo de
+                            Antes completé el ciclo de
                             <strong>Técnico en Sistemas Microinformáticos y Redes (SMR)</strong>,
-                            desarrollando conocimientos de hardware, redes, Linux,
-                            servidores y administración de sistemas.
+                            con hardware, redes, Linux, servidores y administración de sistemas.
+                            Fuera de clase y del trabajo me gusta tener algún proyecto propio en marcha.
                         </p>
                     </div>
 
-                    <div class="info-card">
+                    <div class="card reveal">
                         <h3>Formación</h3>
                         <div class="education-item">
                             <strong>Desarrollo de Aplicaciones Multiplataforma</strong>
-                            <span>Medac · Desde septiembre de 2026</span>
+                            <span>Davante MEDAC Sevilla · Desde septiembre de 2026</span>
                         </div>
                         <div class="education-item">
                             <strong>Técnico en Sistemas Microinformáticos y Redes</strong>
@@ -770,31 +697,55 @@
         <!-- STACK -->
         <section id="stack">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <div class="section-label">02 — Stack</div>
-                    <h2 class="section-title">Tecnologías</h2>
+                    <h2 class="section-title">Con qué trabajo.</h2>
                     <p class="section-description">
-                        Tecnologías y herramientas con las que trabajo o estoy
-                        desarrollando conocimientos.
+                        Herramientas que uso en el día a día y otras que estoy aprendiendo en DAM.
                     </p>
                 </div>
 
-                <div class="stack">
-                    <div class="tech">HTML5</div>
-                    <div class="tech">CSS3</div>
-                    <div class="tech">JavaScript</div>
-                    <div class="tech">PHP</div>
-                    <div class="tech">Git</div>
-                    <div class="tech">Linux</div>
-                    <div class="tech">SSH</div>
-                    <div class="tech">WordPress</div>
-                    <div class="tech">WooCommerce</div>
-                    <div class="tech">Elementor</div>
-                    <div class="tech">MySQL</div>
-                    <div class="tech">OpenAI API</div>
-                    <div class="tech">Redes</div>
-                    <div class="tech">Servidores</div>
-                    <div class="tech">Ciberseguridad</div>
+                <div class="stack-grid">
+                    <div class="card stack-group reveal">
+                        <h3>Lenguajes y web</h3>
+                        <div class="stack">
+                            <span class="tech">HTML5</span>
+                            <span class="tech">CSS3</span>
+                            <span class="tech">JavaScript</span>
+                            <span class="tech">TypeScript</span>
+                            <span class="tech">Java</span>
+                            <span class="tech">PHP</span>
+                            <span class="tech">XML</span>
+                            <span class="tech">SQL</span>
+                        </div>
+                    </div>
+
+                    <div class="card stack-group reveal">
+                        <h3>Apps y plataformas</h3>
+                        <div class="stack">
+                            <span class="tech">React Native</span>
+                            <span class="tech">Expo</span>
+                            <span class="tech">Supabase</span>
+                            <span class="tech">SQLite</span>
+                            <span class="tech">MySQL</span>
+                            <span class="tech">WordPress</span>
+                            <span class="tech">WooCommerce</span>
+                            <span class="tech">OpenAI API</span>
+                        </div>
+                    </div>
+
+                    <div class="card stack-group reveal">
+                        <h3>Sistemas y herramientas</h3>
+                        <div class="stack">
+                            <span class="tech">Git y GitHub</span>
+                            <span class="tech">Linux</span>
+                            <span class="tech">SSH</span>
+                            <span class="tech">Redes</span>
+                            <span class="tech">Servidores</span>
+                            <span class="tech">UML</span>
+                            <span class="tech">Ciberseguridad</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -802,38 +753,54 @@
         <!-- EXPERIENCIA -->
         <section id="experiencia">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <div class="section-label">03 — Experiencia</div>
-                    <h2 class="section-title">Experiencia y aprendizaje</h2>
+                    <h2 class="section-title">Dónde he estado.</h2>
                 </div>
 
                 <div class="timeline">
-                    <div class="timeline-item">
+                    <div class="timeline-item current reveal">
+                        <div class="timeline-date">SEPT. 2026 — ACTUALIDAD</div>
+                        <h3>Desarrollador · MotorLube Innovation S.L.</h3>
+                        <p>
+                            Empresa sevillana de aditivos, lubricantes y productos para el
+                            automóvil. Mantengo la tienda online y estoy desarrollando
+                            MotorLube Manager, la app móvil de gestión comercial del equipo.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item current reveal">
+                        <div class="timeline-date">SEPT. 2026 — ACTUALIDAD</div>
+                        <h3>1º DAM · Davante MEDAC Sevilla</h3>
+                        <p>
+                            Programación en Java, bases de datos (modelo E/R y relacional),
+                            entornos de desarrollo con Git y UML, y lenguajes de marcas.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item reveal">
+                        <div class="timeline-date">HASTA 2026</div>
+                        <h3>Mantenimiento y Obras Sevilla</h3>
+                        <p>
+                            Trabajé para esta empresa del sector de mantenimiento y obras,
+                            donde también me ocupé de su web corporativa en WordPress.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item reveal">
                         <div class="timeline-date">JUNIO — AGOSTO 2025</div>
                         <h3>Erasmus+ · Colby d.o.o.</h3>
                         <p>
-                            Maribor, Eslovenia. Experiencia profesional internacional
-                            realizando tareas relacionadas con la gestión de catálogos
-                            web y administración dentro de un entorno tecnológico.
+                            Maribor, Eslovenia. Prácticas en una empresa tecnológica,
+                            gestionando catálogos web y tareas de administración.
                         </p>
                     </div>
 
-                    <div class="timeline-item">
-                        <div class="timeline-date">2026 — ACTUALIDAD</div>
-                        <h3>Estudiante de DAM · Medac</h3>
-                        <p>
-                            Formación en Desarrollo de Aplicaciones Multiplataforma,
-                            ampliando conocimientos de programación, desarrollo de
-                            aplicaciones y bases de datos.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
+                    <div class="timeline-item reveal">
                         <div class="timeline-date">FORMACIÓN COMPLETADA</div>
                         <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
                         <p>
-                            Formación centrada en sistemas informáticos, hardware,
-                            redes, Linux, servidores y administración de equipos.
+                            Hardware, redes, Linux, servidores y administración de equipos.
                         </p>
                     </div>
                 </div>
@@ -843,75 +810,169 @@
         <!-- PROYECTOS -->
         <section id="proyectos">
             <div class="container">
-                <div class="section-header">
-                    <div class="section-label">04 — Proyecto destacado</div>
+                <div class="section-header reveal">
+                    <div class="section-label">04 — Proyectos</div>
                     <h2 class="section-title">Lo que estoy construyendo.</h2>
+                    <p class="section-description">
+                        Proyectos del trabajo, propios y de clase. Algunos ya están publicados
+                        y otros siguen en desarrollo.
+                    </p>
                 </div>
 
-                <article class="project">
-                    <div class="project-main">
-                        <h3>MotorLube Innovation</h3>
+                <div class="projects">
+                    <!-- JANO -->
+                    <article class="project featured reveal">
+                        <div class="project-meta">
+                            <span class="project-index">01 / Proyecto propio</span>
+                            <span class="status">Publicado</span>
+                        </div>
+                        <h3>JANO</h3>
+                        <div class="kicker">Identidad en dos caras</div>
                         <p>
-                            Tienda online y plataforma orientada al sector de la
-                            automoción. Proyecto desarrollado con WordPress y
-                            WooCommerce, incorporando personalización mediante
-                            Elementor y código PHP/CSS.
+                            Estudio de tarjetas de visita híbridas: una tarjeta en papel lista para
+                            imprenta y otra digital con QR que guarda el contacto en el móvil en un toque.
+                            La landing la he hecho yo de cero, sin frameworks, con una escena de scroll que
+                            pasa «del papel al móvil», tarjeta de ejemplo con vCard y páginas legales.
                         </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">vCard / QR</span>
+                            <span class="tag">GitHub Pages</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://whitecurrix.github.io/JANO/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver web ↗</a>
+                            <a href="https://github.com/WhiteCurriX/JANO" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Código ↗</a>
+                        </div>
+                    </article>
 
+                    <!-- MOTORLUBE MANAGER -->
+                    <article class="project reveal">
+                        <div class="project-meta">
+                            <span class="project-index">02 / Trabajo</span>
+                            <span class="status wip">En desarrollo</span>
+                        </div>
+                        <h3>MotorLube Manager</h3>
+                        <div class="kicker">App móvil de gestión comercial</div>
+                        <p>
+                            App para el equipo comercial de MotorLube Innovation. Funciona sin
+                            conexión con una base de datos local y se sincroniza con Supabase
+                            cuando vuelve la red. La estoy construyendo por fases.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Expo</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">Supabase</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WhiteCurriX/motorlube-manager" target="_blank" rel="noopener noreferrer" class="text-link">Repositorio ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- MOTORLUBE WEB -->
+                    <article class="project reveal">
+                        <div class="project-meta">
+                            <span class="project-index">03 / Trabajo</span>
+                            <span class="status">Publicado</span>
+                        </div>
+                        <h3>MotorLube Innovation</h3>
+                        <div class="kicker">Tienda online y asistente MILO</div>
+                        <p>
+                            Tienda online de aditivos, limpiadores y lubricantes para particulares
+                            y talleres, personalizada con código propio. Incluye a MILO, un robot
+                            asistente que estoy pasando a un modelo 3D interactivo.
+                        </p>
                         <div class="project-tags">
                             <span class="tag">WordPress</span>
                             <span class="tag">WooCommerce</span>
-                            <span class="tag">Elementor</span>
                             <span class="tag">PHP</span>
                             <span class="tag">CSS</span>
-                            <span class="tag">E-commerce</span>
+                            <span class="tag">3D</span>
                         </div>
+                        <div class="project-links">
+                            <a href="https://motorlubeinnovation.es/" target="_blank" rel="noopener noreferrer" class="text-link">Visitar web ↗</a>
+                        </div>
+                    </article>
 
-                        <a href="https://motorlubeinnovation.es/"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-primary">
-                            Visitar proyecto ↗
-                        </a>
-                    </div>
+                    <!-- RONIN -->
+                    <article class="project small reveal">
+                        <div class="project-meta">
+                            <span class="project-index">04 / Propio</span>
+                            <span class="status wip">En desarrollo</span>
+                        </div>
+                        <h3>Ronin Idle Forge</h3>
+                        <p>
+                            Juego web idle/clicker protagonizado por un ronin, diseñado a partir de
+                            mi propio documento de diseño y desarrollado por fases.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <span class="project-note">Próximamente</span>
+                        </div>
+                    </article>
 
-                    <div class="project-side">
-                        <strong>01</strong>
-                        <span>Proyecto web<br>destacado</span>
-                    </div>
-                </article>
+                    <!-- TRAP -->
+                    <article class="project small reveal">
+                        <div class="project-meta">
+                            <span class="project-index">05 / Clase</span>
+                        </div>
+                        <h3>Historia del trap en España</h3>
+                        <p>
+                            Proyecto integrador de Lenguajes de Marcas: web de varias páginas
+                            con cronología, artistas cargados desde XML y escena actual.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">XML</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WhiteCurriX/Proyecto-Integrador-LM-2026" target="_blank" rel="noopener noreferrer" class="text-link">Repositorio ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- JAVA -->
+                    <article class="project small reveal">
+                        <div class="project-meta">
+                            <span class="project-index">06 / Clase</span>
+                        </div>
+                        <h3>Factura en Java</h3>
+                        <p>
+                            Programa de consola que calcula una factura, hecho en
+                            Programación de 1º DAM.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Java</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/WhiteCurriX/tarea3-factura-WhiteCurriX" target="_blank" rel="noopener noreferrer" class="text-link">Repositorio ↗</a>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
         <!-- CERTIFICACIONES -->
-        <section>
+        <section id="certificaciones">
             <div class="container">
-                <div class="section-header">
+                <div class="section-header reveal">
                     <div class="section-label">05 — Certificaciones</div>
-                    <h2 class="section-title">Formación técnica</h2>
+                    <h2 class="section-title">Formación técnica.</h2>
                 </div>
 
                 <div class="cert-grid">
-                    <div class="cert">
-                        <strong>Dominando ChatGPT con la API de OpenAI</strong>
-                        <span>OpenWebinars</span>
-                    </div>
-                    <div class="cert">
-                        <strong>Curso de Git</strong>
-                        <span>OpenWebinars</span>
-                    </div>
-                    <div class="cert">
-                        <strong>Fundamentos de JavaScript</strong>
-                        <span>OpenWebinars</span>
-                    </div>
-                    <div class="cert">
-                        <strong>HTML5 y CSS3</strong>
-                        <span>OpenWebinars</span>
-                    </div>
-                    <div class="cert">
-                        <strong>Linux y Servidores</strong>
-                        <span>Instalación avanzada, servicios SSH y redes</span>
-                    </div>
+                    <div class="cert reveal"><strong>Dominando ChatGPT con la API de OpenAI</strong><span>OpenWebinars</span></div>
+                    <div class="cert reveal"><strong>Curso de Git</strong><span>OpenWebinars</span></div>
+                    <div class="cert reveal"><strong>Fundamentos de JavaScript</strong><span>OpenWebinars</span></div>
+                    <div class="cert reveal"><strong>HTML5 y CSS3</strong><span>OpenWebinars</span></div>
+                    <div class="cert reveal"><strong>Linux y Servidores</strong><span>Instalación avanzada, servicios SSH y redes</span></div>
                 </div>
             </div>
         </section>
@@ -919,27 +980,17 @@
         <!-- CONTACTO -->
         <section id="contacto">
             <div class="container">
-                <div class="contact-box">
-                    <div class="section-label">06 — Contacto</div>
-                    <h2>¿Hablamos?</h2>
-                    <p>
-                        Si quieres contactar conmigo, puedes hacerlo a través
-                        de cualquiera de estos canales.
-                    </p>
+                <div class="contact-box reveal">
+                    <div>
+                        <div class="section-label">06 — Contacto</div>
+                        <h2>¿Hablamos?</h2>
+                        <p>Si tienes un proyecto, una oferta de prácticas o simplemente quieres comentar algo, escríbeme.</p>
+                    </div>
 
                     <div class="contact-links">
-                        <a href="mailto:curroromerodiaz@gmail.com" class="btn btn-primary">
-                            ✉ Email
-                        </a>
-                        <a href="tel:+34600221522" class="btn btn-secondary">
-                            ☎ +34 600 22 15 22
-                        </a>
-                        <a href="https://www.linkedin.com/in/curro-romero-d%C3%ADaz-548b02330?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn btn-secondary">
-                            LinkedIn ↗
-                        </a>
+                        <a href="mailto:curroromerodiaz@gmail.com" class="btn btn-primary">✉ Email</a>
+                        <a href="tel:+34600221522" class="btn btn-secondary">☎ +34 600 22 15 22</a>
+                        <a href="https://www.linkedin.com/in/curro-romero-d%C3%ADaz-548b02330" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
                     </div>
                 </div>
             </div>
@@ -950,26 +1001,68 @@
     <footer>
         <div class="container footer-content">
             <span>© 2026 Curro Romero Díaz</span>
-            <span>Sevilla, España · Developer / DAM</span>
+            <span class="mono">Sevilla, España · DAM · MotorLube Innovation</span>
         </div>
     </footer>
 
-    <!-- DARK MODE SCRIPT -->
     <script>
+        document.documentElement.classList.add("js");
+
+        /* Tema claro/oscuro */
+        const root = document.documentElement;
         const themeToggle = document.getElementById("themeToggle");
 
+        function paintThemeButton() {
+            const dark = root.dataset.theme !== "light";
+            themeToggle.textContent = dark ? "☀" : "☾";
+            themeToggle.setAttribute("aria-label", dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro");
+        }
+        paintThemeButton();
+
         themeToggle.addEventListener("click", () => {
-            document.body.classList.toggle("dark");
-            const isDark = document.body.classList.contains("dark");
-            themeToggle.textContent = isDark ? "☀" : "☾";
-            localStorage.setItem("theme", isDark ? "dark" : "light");
+            root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+            try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+            paintThemeButton();
         });
 
-        if (localStorage.getItem("theme") === "dark") {
-            document.body.classList.add("dark");
-            themeToggle.textContent = "☀";
+        /* Menú móvil */
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        function setMenu(open) {
+            navLinks.classList.toggle("open", open);
+            menuToggle.setAttribute("aria-expanded", String(open));
+            menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+            menuToggle.textContent = open ? "✕" : "☰";
+        }
+        menuToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+        navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
+        });
+
+        /* Animaciones de entrada con IntersectionObserver (sin listeners de scroll) */
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reveals = document.querySelectorAll(".reveal");
+
+        requestAnimationFrame(() => document.getElementById("hero").classList.add("ready"));
+
+        if (reduce || !("IntersectionObserver" in window)) {
+            reveals.forEach((el) => el.classList.add("in"));
+        } else {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add("in");
+                    io.unobserve(entry.target);
+                });
+            }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+
+            reveals.forEach((el, i) => {
+                el.style.transitionDelay = (i % 3) * 70 + "ms";
+                io.observe(el);
+            });
         }
     </script>
-
 </body>
 </html>
