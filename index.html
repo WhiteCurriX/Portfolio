@@ -27,6 +27,10 @@
             try { t = localStorage.getItem("theme"); } catch (e) {}
             if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
             document.documentElement.dataset.theme = t;
+            // Oculta lo que va a animar GSAP antes del primer pintado (si no hay movimiento reducido)
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("anim");
+            }
         })();
     </script>
 
@@ -520,12 +524,37 @@
         /* =========================
             ANIMACIÓN DE ENTRADA (solo transform y opacity)
         ========================== */
-        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
-        .js .reveal.in { opacity: 1; transform: none; }
+        /* Estado inicial: GSAP lo anima con autoAlpha. Si GSAP no carga, se quita .anim */
+        .anim .reveal,
+        .anim .hero-anim { visibility: hidden; }
 
-        .js .hero h1 .line > span { transform: translateY(105%); transition: transform 1s var(--ease-out); }
-        .js .hero.ready h1 .line > span { transform: none; }
-        .js .hero h1 .line:nth-child(2) > span { transition-delay: .08s; }
+        .anim .hero h1 .line > span { transform: translateY(110%); }
+
+        .hero-content, .terminal-wrap { will-change: auto; }
+
+        /* Títulos partidos en palabras */
+        .w-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+        .w { display: inline-block; }
+
+        /* Barra de progreso de scroll */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: 3px; z-index: 300;
+            background: var(--accent);
+            transform-origin: 0 50%;
+            transform: scaleX(0);
+            pointer-events: none;
+        }
+
+        /* Línea de la experiencia que se dibuja con el scroll */
+        .timeline { position: relative; }
+        .timeline-progress {
+            position: absolute; left: -1px; top: 0;
+            width: 1px; height: 100%;
+            background: var(--accent);
+            transform-origin: 50% 0;
+            transform: scaleY(0);
+        }
 
         /* =========================
             RESPONSIVE
@@ -568,13 +597,14 @@
                 transition-duration: .01ms !important;
                 scroll-behavior: auto !important;
             }
-            .js .reveal, .js .hero h1 .line > span { opacity: 1; transform: none; }
             .terminal { transform: none; }
+            .scroll-progress, .timeline-progress { display: none; }
         }
     </style>
 </head>
 <body>
     <a href="#main" class="skip-link">Saltar al contenido</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- NAVBAR -->
     <nav aria-label="Principal">
@@ -601,8 +631,8 @@
         <!-- HERO -->
         <section class="hero" id="hero">
             <div class="container hero-grid">
-                <div>
-                    <div class="hero-top">
+                <div class="hero-content">
+                    <div class="hero-top hero-anim">
                         <img src="https://motorlubeinnovation.es/wp-content/uploads/2026/09/Gemini_Generated_Image_2ibp832ibp832ibp.jpg"
                              alt="Foto de perfil de Curro Romero Díaz"
                              class="hero-image" width="112" height="112">
@@ -614,14 +644,14 @@
                         <span class="line"><span class="accent">Romero Díaz.</span></span>
                     </h1>
 
-                    <p class="hero-description">
+                    <p class="hero-description hero-anim">
                         Estudio <strong>1º de Desarrollo de Aplicaciones Multiplataforma</strong>
                         en Davante MEDAC Sevilla y trabajo como desarrollador en
                         <strong>MotorLube Innovation</strong>. Hago webs, apps móviles y
                         pequeños productos propios, con una base de sistemas, redes y Linux que traigo de SMR.
                     </p>
 
-                    <div class="hero-buttons">
+                    <div class="hero-buttons hero-anim">
                         <a href="#proyectos" class="btn btn-primary">Ver proyectos →</a>
                         <a href="https://github.com/WhiteCurriX" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
                         <a href="https://www.linkedin.com/in/curro-romero-d%C3%ADaz-548b02330" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
@@ -629,7 +659,8 @@
                 </div>
 
                 <!-- TERMINAL -->
-                <div class="terminal reveal" aria-hidden="true">
+                <div class="terminal-wrap hero-anim">
+                <div class="terminal" aria-hidden="true">
                     <div class="terminal-top"><span></span><span></span><span></span><em>curro.ts</em></div>
 <div class="code"><span class="k">const</span> developer = {
   name: <span class="v">"Curro Romero Díaz"</span>,
@@ -645,6 +676,7 @@
 };
 
 <span>// Always learning.</span></div>
+                </div>
                 </div>
             </div>
         </section>
@@ -759,6 +791,7 @@
                 </div>
 
                 <div class="timeline">
+                    <div class="timeline-progress" aria-hidden="true"></div>
                     <div class="timeline-item current reveal">
                         <div class="timeline-date">SEPT. 2026 — ACTUALIDAD</div>
                         <h3>Desarrollador · MotorLube Innovation S.L.</h3>
@@ -1005,8 +1038,9 @@
         </div>
     </footer>
 
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
     <script>
-        document.documentElement.classList.add("js");
 
         /* Tema claro/oscuro */
         const root = document.documentElement;
@@ -1041,28 +1075,136 @@
             if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
         });
 
-        /* Animaciones de entrada con IntersectionObserver (sin listeners de scroll) */
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const reveals = document.querySelectorAll(".reveal");
+        /* =========================
+            ANIMACIONES CON GSAP + SCROLLTRIGGER
+        ========================== */
+        function initAnimations() {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        requestAnimationFrame(() => document.getElementById("hero").classList.add("ready"));
+            // Si GSAP no ha cargado (sin conexión al CDN) o hay movimiento reducido, se muestra todo tal cual
+            if (reduce || !window.gsap || !window.ScrollTrigger) {
+                root.classList.remove("anim");
+                return;
+            }
 
-        if (reduce || !("IntersectionObserver" in window)) {
-            reveals.forEach((el) => el.classList.add("in"));
-        } else {
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add("in");
-                    io.unobserve(entry.target);
-                });
-            }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+            gsap.registerPlugin(ScrollTrigger);
 
-            reveals.forEach((el, i) => {
-                el.style.transitionDelay = (i % 3) * 70 + "ms";
-                io.observe(el);
+            /* Partir los títulos de sección en palabras (el lector de pantalla lee el texto original) */
+            document.querySelectorAll(".section-title, .contact-box h2").forEach((title) => {
+                const text = title.textContent.trim();
+                title.setAttribute("aria-label", text);
+                title.innerHTML = text.split(/\s+/).map((word) =>
+                    `<span class="w-mask" aria-hidden="true"><span class="w">${word}</span></span>`
+                ).join(" ");
             });
+
+            /* Barra de progreso */
+            gsap.to(".scroll-progress", {
+                scaleX: 1, ease: "none",
+                scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: .3 }
+            });
+
+            /* Entrada del hero */
+            const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+            intro
+                .to(".hero h1 .line > span", { y: 0, duration: 1.1, stagger: .1, ease: "power4.out" })
+                .fromTo(".hero-top", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .7 }, .1)
+                .fromTo(".hero-description", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .8 }, .35)
+                .fromTo(".hero-buttons .btn", { autoAlpha: 0, y: 20, transition: "none" },
+                    { autoAlpha: 1, y: 0, duration: .6, stagger: .07, clearProps: "transform,transition" }, .5)
+                .fromTo(".hero-buttons", { autoAlpha: 0 }, { autoAlpha: 1, duration: .01 }, .5)
+                .fromTo(".terminal-wrap", { autoAlpha: 0, y: 60, rotationY: -18, rotationX: 8 },
+                    { autoAlpha: 1, y: 0, rotationY: 0, rotationX: 0, duration: 1.2, ease: "expo.out", transformPerspective: 900 }, .3)
+                .from(".code > *, .code", { autoAlpha: 0, duration: .4 }, .8);
+
+            const mm = gsap.matchMedia();
+
+            /* Escritorio: hero fijado con scrub (scrollytelling) */
+            mm.add("(min-width: 901px)", () => {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: ".hero",
+                        start: "top top",
+                        end: "+=70%",
+                        scrub: 1,
+                        pin: true,
+                        anticipatePin: 1
+                    }
+                });
+                tl.to(".hero h1", { scale: .9, transformOrigin: "0% 50%", ease: "none" }, 0)
+                  .to(".hero-description, .hero-buttons", { autoAlpha: .15, y: -30, ease: "none" }, 0)
+                  .to(".terminal-wrap", { y: -60, rotationY: 14, rotationX: -6, scale: 1.06, transformPerspective: 900, ease: "none" }, 0);
+            });
+
+            /* Móvil: parallax suave sin fijar */
+            mm.add("(max-width: 900px)", () => {
+                gsap.to(".terminal-wrap", {
+                    y: -40, ease: "none",
+                    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+                });
+            });
+
+            /* Títulos: revelado por palabras */
+            document.querySelectorAll(".section-header, .contact-box").forEach((header) => {
+                const tl = gsap.timeline({
+                    scrollTrigger: { trigger: header, start: "top 82%", toggleActions: "play none none reverse" }
+                });
+                tl.set(header, { autoAlpha: 1 })
+                  .from(header.querySelectorAll(".w"), { yPercent: 110, duration: .9, stagger: .05, ease: "power3.out" })
+                  .from(header.querySelectorAll(".section-label, .section-description, p"),
+                        { autoAlpha: 0, y: 16, duration: .6, stagger: .08, ease: "power2.out" }, .15)
+                  .fromTo(header.querySelectorAll(".contact-links .btn"), { autoAlpha: 0, y: 16, transition: "none" },
+                        { autoAlpha: 1, y: 0, duration: .6, stagger: .08, ease: "power2.out", clearProps: "transform,transition" }, .3);
+            });
+
+            /* Tarjetas en cascada (sobre mí, stack, proyectos, certificaciones) */
+            ScrollTrigger.batch(".about-grid .card, .stack-group, .project, .cert", {
+                start: "top 88%",
+                onEnter: (batch) => gsap.fromTo(batch,
+                    { autoAlpha: 0, y: 50, scale: .97, transition: "none" },
+                    { autoAlpha: 1, y: 0, scale: 1, duration: .9, stagger: .1, ease: "power3.out", overwrite: true,
+                      clearProps: "transform,transition" })
+            });
+
+            /* Etiquetas del stack apareciendo una a una */
+            document.querySelectorAll(".stack-group").forEach((group) => {
+                gsap.fromTo(group.querySelectorAll(".tech"), { autoAlpha: 0, y: 12, scale: .9, transition: "none" }, {
+                    autoAlpha: 1, y: 0, scale: 1, duration: .45, stagger: .04, ease: "back.out(2)",
+                    clearProps: "transform,transition",
+                    scrollTrigger: { trigger: group, start: "top 80%" }
+                });
+            });
+
+            /* Experiencia: la línea se dibuja con el scroll y cada hito entra de lado */
+            gsap.to(".timeline-progress", {
+                scaleY: 1, ease: "none",
+                scrollTrigger: { trigger: ".timeline", start: "top 70%", end: "bottom 60%", scrub: 1 }
+            });
+            gsap.utils.toArray(".timeline-item").forEach((item) => {
+                gsap.fromTo(item, { autoAlpha: 0, x: -30 }, {
+                    autoAlpha: 1, x: 0, duration: .8, ease: "power3.out",
+                    scrollTrigger: { trigger: item, start: "top 80%" }
+                });
+            });
+
+            /* Proyecto destacado: ligero parallax del contenido */
+            gsap.to(".project.featured h3", {
+                yPercent: -18, ease: "none",
+                scrollTrigger: { trigger: ".project.featured", start: "top bottom", end: "bottom top", scrub: 1 }
+            });
+
+            /* Contacto: la caja crece al llegar */
+            gsap.fromTo(".contact-box", { scale: .92 }, {
+                scale: 1, ease: "none",
+                scrollTrigger: { trigger: ".contact-box", start: "top bottom", end: "top 55%", scrub: 1 }
+            });
+
+            /* Recalcular posiciones cuando cargan fuentes e imágenes */
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+            window.addEventListener("load", () => ScrollTrigger.refresh());
         }
+
+        initAnimations();
     </script>
 </body>
 </html>

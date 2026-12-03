@@ -17,11 +17,11 @@ Estudio **1º de Desarrollo de Aplicaciones Multiplataforma (DAM)** en Davante M
 
 ## Cómo está hecho
 
-Un único `index.html` con HTML, CSS y JavaScript, sin frameworks:
+Un `index.html` con HTML, CSS y JavaScript, sin frameworks:
 
 - Tokens de diseño en `:root` con colores `oklch`, tema claro y oscuro (recuerda la elección y respeta la preferencia del sistema).
 - Tipografías Space Grotesk, Plus Jakarta Sans y JetBrains Mono.
-- Animaciones de entrada con `IntersectionObserver`, solo con `transform` y `opacity`.
+- Animaciones con **GSAP + ScrollTrigger** (en `js/vendor/`, sin depender de un CDN): hero fijado con scrub en escritorio, títulos revelados por palabras, línea de experiencia que se dibuja con el scroll, tarjetas en cascada y barra de progreso. Solo se animan `transform` y `opacity`.
 - Accesible: enlace para saltar al contenido, foco visible, menú móvil con teclado y soporte de `prefers-reduced-motion`.
 
 ## Contacto
